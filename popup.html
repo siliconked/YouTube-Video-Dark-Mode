@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; width: 280px; padding: 16px;
+    background: #18181b; color: #e4e4e7;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  .sub { color: #71717a; font-size: 12px; margin: 0 0 16px; }
+
+  /* on/off switch */
+  .switch { position: relative; width: 40px; height: 22px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #3f3f46; border-radius: 22px; cursor: pointer; transition: .2s; }
+  .slider::before {
+    content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; transition: .2s;
+  }
+  .switch input:checked + .slider { background: #22c55e; }
+  .switch input:checked + .slider::before { transform: translateX(18px); }
+
+  .controls.disabled { opacity: .4; pointer-events: none; }
+  label { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  label span { color: #a1a1aa; }
+  input[type=range] { width: 100%; margin: 0 0 12px; accent-color: #e4e4e7; }
+  .status {
+    background: #27272a; border-radius: 8px; padding: 8px 10px; font-size: 12px;
+    display: flex; gap: 8px; align-items: flex-start;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #71717a; margin-top: 4px; flex: none; }
+  .dot.ok { background: #4ade80; }
+  .dot.bad { background: #f87171; }
+  .foot { display: flex; justify-content: space-between; margin-top: 10px; color: #71717a; font-size: 11px; }
+  .foot button { background: none; border: 0; color: #a1a1aa; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+  .credit { margin-top: 12px; padding-top: 10px; border-top: 1px solid #27272a; color: #71717a; font-size: 11px; text-align: center; }
+  .credit b { color: #d4d4d8; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>YouTube Video Dark Mode</h1>
+    <label class="switch" title="On / Off (Alt+I)">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <p class="sub">Darkens white slides and cards inside the video. People and colours stay normal.</p>
+
+  <div class="controls" id="controls">
+    <label for="darkness">Darkness <span id="darknessVal"></span></label>
+    <input type="range" id="darkness" min="0.6" max="1" step="0.01">
+
+    <label for="sensitivity">What counts as white <span id="sensitivityVal"></span></label>
+    <input type="range" id="sensitivity" min="0" max="1" step="0.05">
+  </div>
+
+  <div class="status"><div class="dot" id="dot"></div><div id="status">Checking…</div></div>
+
+  <div class="foot"><span>Shortcut: Alt+I</span><button id="reset">Reset</button></div>
+  <div class="credit">Made by <b>Kedar Sarnobat</b></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* The shader-rendered copy of the video sits right on top of the original */
+#yvdm-canvas {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+
+#yvdm-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font: 14px/1.4 Roboto, Arial, sans-serif;
+  padding: 8px 16px;
+  border-radius: 8px;
+  z-index: 999999;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}

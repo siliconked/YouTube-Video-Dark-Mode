@@ -4,7 +4,13 @@ Dark mode for the **video itself**, not just the YouTube page.
 
 YouTube's dark theme turns the page dark, but the moment a lecture puts up a white slide or a whiteboard, you're staring at a flashlight at 2am. This extension darkens the white parts *inside* the video in real time, while leaving the teacher, skin tones and coloured markers alone.
 
-![before and after](docs/before-after.png)
+
+
+<img width="1912" height="977" alt="image" src="https://github.com/user-attachments/assets/19778389-869f-428d-a7ee-c75826b432fd" />
+
+<img width="1917" height="972" alt="image" src="https://github.com/user-attachments/assets/7c13eda2-e34e-41f1-a754-62d812fbaa55" />
+
+
 
 ## What it does
 
